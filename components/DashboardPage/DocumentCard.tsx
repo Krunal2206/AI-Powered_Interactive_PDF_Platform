@@ -1,13 +1,6 @@
 "use client";
 
-import {
-  Download,
-  Edit3,
-  Eye,
-  FileText,
-  MoreVertical,
-  Trash2,
-} from "lucide-react";
+import { Download, Edit3, FileText, MoreVertical, Trash2 } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -45,6 +38,7 @@ const DocumentCard: React.FC<DocumentCardProps> = ({
   const [thumbnailError, setThumbnailError] = useState(false);
 
   const thumbnailUrl = getThumbnailUrl(document.cloudinaryUrl);
+  const pageCountLabel = document.pageCount === 1 ? "Page" : "Pages";
 
   return (
     <Link
@@ -148,9 +142,7 @@ const DocumentCard: React.FC<DocumentCardProps> = ({
           <div className="flex items-center justify-between text-xs">
             <span className="text-slate-500">
               {document.pageCount
-                ? `${document.pageCount} ${
-                    document.pageCount === 1 ? "Page" : "Pages"
-                  } · `
+                ? `${document.pageCount} ${pageCountLabel} · `
                 : ""}
               {formatFileSize(document.fileSize)}
             </span>
