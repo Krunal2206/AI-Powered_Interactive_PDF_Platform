@@ -16,7 +16,8 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Chat with PDF — AI-Powered Interactive PDF Platform",
-    description: "Upload your PDFs and have real-time AI conversations with them.",
+    description:
+      "Upload your PDFs and have real-time AI conversations with them.",
     images: [
       {
         url: "/og-image.png",
@@ -31,7 +32,7 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
@@ -40,9 +41,7 @@ export default async function RootLayout({
     <ClerkProvider appearance={{ baseTheme: dark }}>
       <html lang="en">
         <body className="min-h-screen bg-gradient-to-br from-slate-950 via-purple-950 to-slate-950">
-          <ToastProvider>
-              {children}
-          </ToastProvider>
+          <ToastProvider>{children}</ToastProvider>
         </body>
       </html>
     </ClerkProvider>
