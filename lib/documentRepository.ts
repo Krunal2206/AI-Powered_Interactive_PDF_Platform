@@ -23,7 +23,6 @@ import {
 } from "firebase/firestore";
 import { convertTimestamp } from "./timestampUtils";
 import { COLLECTIONS } from "@/constants/collections";
-import { batchDeleteDocs } from "./batchUtils";
 
 const COLLECTION_NAME = COLLECTIONS.DOCUMENTS;
 
@@ -144,17 +143,4 @@ export async function getUserDocumentCount(
     console.error("Error counting user documents:", error);
     throw new Error("Failed to count documents");
   }
-}
-
-export async function deleteChatData(
-  documentId: string,
-  firestore: Firestore = db,
-): Promise<void> {
-  const messagesQuery = query(
-    collection(firestore, COLLECTIONS.CHAT_MESSAGES),
-    where("documentId", "==", documentId),
-  );
-  const messagesSnapshot = await getDocs(messagesQuery);
-
-  await batchDeleteDocs(messagesSnapshot.docs, firestore);
 }
