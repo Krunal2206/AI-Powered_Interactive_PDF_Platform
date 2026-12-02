@@ -1,3 +1,4 @@
+import { useId, useRef } from "react";
 import { Skeleton } from "./Skeleton";
 
 export const DocumentCardSkeleton = () => {
@@ -32,10 +33,17 @@ export const DocumentCardSkeleton = () => {
 };
 
 export const DocumentGridSkeleton = ({ count = 10 }: { count?: number }) => {
+  const id = useId();
+  const keys = useRef<string[]>([]);
+
+  while (keys.current.length < count) {
+    keys.current.push(`${id}-document-${keys.current.length}`);
+  }
+
   return (
     <>
       {Array.from({ length: count }).map((_, i) => (
-        <DocumentCardSkeleton key={i} />
+        <DocumentCardSkeleton key={keys.current[i]} />
       ))}
     </>
   );
