@@ -1,6 +1,12 @@
 import { CheckCircle, MessageCircle, Upload } from "lucide-react";
 import { Badge } from "../ui/badge";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../ui/card";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "../ui/card";
 
 const HowItWorksSection = () => {
   return (
@@ -17,14 +23,15 @@ const HowItWorksSection = () => {
             How It Works
           </h2>
           <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-            Get started with Chat with PDF in just three simple steps and transform
-            how you interact with your documents.
+            Get started with Chat with PDF in just three simple steps and
+            transform how you interact with your documents.
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
           {[
             {
+              id: "upload-pdf",
               icon: Upload,
               step: "1",
               title: "Upload Your PDF",
@@ -32,6 +39,7 @@ const HowItWorksSection = () => {
                 "Simply drag and drop your PDF document or click to browse and upload from your device.",
             },
             {
+              id: "ask-questions",
               icon: MessageCircle,
               step: "2",
               title: "Start Asking Questions",
@@ -39,15 +47,16 @@ const HowItWorksSection = () => {
                 "Type your questions about the document content and get instant, accurate responses powered by AI.",
             },
             {
+              id: "get-answers",
               icon: CheckCircle,
               step: "3",
               title: "Get Instant Answers",
               description:
                 "Receive detailed, contextual answers extracted directly from your PDF documents instantly.",
             },
-          ].map((item, index) => (
+          ].map((item) => (
             <Card
-              key={index}
+              key={item.id}
               className="group text-center bg-white/5 backdrop-blur-lg border-white/10 hover:border-purple-500/30 transition-all duration-300"
             >
               <CardHeader>
@@ -74,6 +83,6 @@ const HowItWorksSection = () => {
       </div>
     </section>
   );
-}
+};
 
-export default HowItWorksSection
+export default HowItWorksSection;
