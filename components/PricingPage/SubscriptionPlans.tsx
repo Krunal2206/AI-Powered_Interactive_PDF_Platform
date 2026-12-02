@@ -43,6 +43,70 @@ const SubscriptionPlans = () => {
             : "border border-slate-600 hover:border-slate-500 hover:bg-slate-800/50"
         }`;
 
+        const planAction = (() => {
+          if (plan.clerkPlan && isSignedIn) {
+            return (
+              <CheckoutButton
+                planId={plan.clerkPlan}
+                planPeriod="month"
+                newSubscriptionRedirectUrl="/dashboard"
+              >
+                <Button
+                  className={buttonClassName}
+                  aria-label={`${plan.name}: ${plan.buttonText}`}
+                >
+                  {plan.buttonText}
+                </Button>
+              </CheckoutButton>
+            );
+          }
+
+          if (plan.clerkPlan) {
+            return (
+              <Button
+                className={buttonClassName}
+                onClick={() => openSignIn({ forceRedirectUrl: "/pricing" })}
+                aria-label={`${plan.name}: ${plan.buttonText}`}
+              >
+                {plan.buttonText}
+              </Button>
+            );
+          }
+
+          if (plan.href?.startsWith("mailto:")) {
+            return (
+              <Button
+                asChild
+                className={buttonClassName}
+                aria-label={`${plan.name}: ${plan.buttonText}`}
+              >
+                <a href={plan.href}>{plan.buttonText}</a>
+              </Button>
+            );
+          }
+
+          if (plan.href) {
+            return (
+              <Button
+                asChild
+                className={buttonClassName}
+                aria-label={`${plan.name}: ${plan.buttonText}`}
+              >
+                <Link href={plan.href}>{plan.buttonText}</Link>
+              </Button>
+            );
+          }
+
+          return (
+            <Button
+              className={buttonClassName}
+              aria-label={`${plan.name}: ${plan.buttonText}`}
+            >
+              {plan.buttonText}
+            </Button>
+          );
+        })();
+
         return (
           <div
             key={plan.slug}
@@ -98,37 +162,7 @@ const SubscriptionPlans = () => {
               )}
             </div>
 
-            {plan.clerkPlan ? (
-              isSignedIn ? (
-                <CheckoutButton
-                  planId={plan.clerkPlan}
-                  planPeriod="month"
-                  newSubscriptionRedirectUrl="/dashboard"
-                >
-                  <Button className={buttonClassName} aria-label={`${plan.name}: ${plan.buttonText}`}>{plan.buttonText}</Button>
-                </CheckoutButton>
-              ) : (
-                <Button
-                  className={buttonClassName}
-                  onClick={() => openSignIn({ forceRedirectUrl: "/pricing" })}
-                  aria-label={`${plan.name}: ${plan.buttonText}`}
-                >
-                  {plan.buttonText}
-                </Button>
-              )
-            ) : plan.href?.startsWith("mailto:") ? (
-              <Button asChild className={buttonClassName} aria-label={`${plan.name}: ${plan.buttonText}`}>
-                <a href={plan.href}>{plan.buttonText}</a>
-              </Button>
-            ) : plan.href ? (
-              <Button asChild className={buttonClassName} aria-label={`${plan.name}: ${plan.buttonText}`}>
-                <Link href={plan.href}>{plan.buttonText}</Link>
-              </Button>
-            ) : (
-              <Button className={buttonClassName} aria-label={`${plan.name}: ${plan.buttonText}`}>
-                {plan.buttonText}
-              </Button>
-            )}
+            {planAction}
           </div>
         );
       })}
