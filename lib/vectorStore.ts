@@ -116,7 +116,7 @@ export class VectorStoreService implements IVectorStoreService {
     this.indexName = options?.indexName ?? serverEnv.PINECONE_INDEX_NAME;
   }
 
-  private async initializeVectorStore(): Promise<PineconeStore> {
+  private initializeVectorStore(): PineconeStore {
     if (this.vectorStore) {
       return this.vectorStore;
     }
@@ -147,7 +147,7 @@ export class VectorStoreService implements IVectorStoreService {
     error?: string;
   }> {
     try {
-      const vectorStore = await this.initializeVectorStore();
+      const vectorStore = this.initializeVectorStore();
 
       // Skip chunks already in Pinecone with identical text
       const alreadyStored = await this.findAlreadyStoredChunkIds(chunks);
@@ -246,7 +246,7 @@ export class VectorStoreService implements IVectorStoreService {
   ): Promise<VectorSearchResult[]> {
     try {
       const { topK = 5, scoreThreshold = 0.3 } = options;
-      const vectorStore = await this.initializeVectorStore();
+      const vectorStore = this.initializeVectorStore();
 
       const searchStart = performance.now();
       const results = await vectorStore.similaritySearchWithScore(
