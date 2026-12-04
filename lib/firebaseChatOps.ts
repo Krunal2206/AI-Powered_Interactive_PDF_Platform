@@ -15,6 +15,7 @@ import {
 import { db } from "@/firebase";
 import { ChatMessage } from "@/types/chat";
 import { COLLECTIONS } from "@/constants/collections";
+import { batchDeleteDocs } from "./batchUtils";
 
 export const addChatMessage = async (
   userId: string,
@@ -77,3 +78,16 @@ export const getChatHistory = async (
     throw error;
   }
 };
+
+export async function deleteChatData(
+  documentId: string,
+  firestore: Firestore = db,
+): Promise<void> {
+  const messagesQuery = query(
+    collection(firestore, COLLECTIONS.CHAT_MESSAGES),
+    where("documentId", "==", documentId),
+  );
+  const messagesSnapshot = await getDocs(messagesQuery);
+
+  await batchDeleteDocs(messagesSnapshot.docs, firestore);
+}
