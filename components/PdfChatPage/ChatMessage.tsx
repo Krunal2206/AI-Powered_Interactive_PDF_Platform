@@ -129,7 +129,7 @@ function renderWithCitations(
       parts.push(text.slice(lastIndex, match.index));
     }
 
-    const pageNum = parseInt(match[1], 10);
+    const pageNum = Number.parseInt(match[1], 10);
     parts.push(
       <PageCitationBadge
         key={`page-${pageNum}-${match.index}`}
@@ -219,12 +219,14 @@ function injectCitations(
   }
 
   if (Array.isArray(children)) {
-    return children.map((child, i) => {
+    return children.map((child) => {
       if (typeof child === "string") {
         if (PAGE_CITATION_REGEX.test(child)) {
           PAGE_CITATION_REGEX.lastIndex = 0;
           return (
-            <span key={i}>{renderWithCitations(child, onPageCitation)}</span>
+            <span key={`citation-${child}`}>
+              {renderWithCitations(child, onPageCitation)}
+            </span>
           );
         }
         return child;
