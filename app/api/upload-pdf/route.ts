@@ -1,10 +1,10 @@
 import cloudinary from "@/cloudinary";
+import { addDocument } from "@/lib/documentRepository";
 import {
-  addDocument,
   confirmUploadSlot,
   releaseUploadSlot,
   reserveUploadSlot,
-} from "@/lib/firebaseops";
+} from "@/lib/uploadQuotaService";
 import { uploadLimiter, applyRateLimit } from "@/lib/rateLimit";
 import { serverEnv } from "@/lib/env";
 import { requireAuth, getErrorMessage } from "@/lib/errorHandling";

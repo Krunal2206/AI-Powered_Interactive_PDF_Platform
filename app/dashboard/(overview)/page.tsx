@@ -3,7 +3,8 @@
 import { Document } from "@/types/upload";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useUser } from "@clerk/nextjs";
-import { deleteDocument, getUserDocuments } from "@/lib/firebaseops";
+import { getUserDocuments } from "@/lib/documentRepository";
+import { deleteDocument } from "@/lib/documentDeletionService";
 import { Button } from "@/components/ui/button";
 import DocumentCard from "@/components/DashboardPage/DocumentCard";
 import { DocumentGridSkeleton } from "@/components/DashboardPage/DocumentCardSkeleton";
