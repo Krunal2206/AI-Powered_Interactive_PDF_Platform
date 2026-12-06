@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
-import { getChatHistory } from "@/lib/firebaseChatOps";
-import { deleteChatData } from "@/lib/firebaseops";
+import { getChatHistory, deleteChatData } from "@/lib/firebaseChatOps";
 import { authorizeDocumentAccess, handleApiError } from "@/lib/errorHandling";
 import { DocumentIdParam } from "@/types/api";
 

@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { updateDocument } from "@/lib/firebaseops";
+import { updateDocument } from "@/lib/documentRepository";
 import { createPDFProcessor } from "@/lib/pdfProcessor";
 import {
   storePDFChunks,
