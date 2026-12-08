@@ -38,7 +38,7 @@ function readUsage(
   period: string,
   nowMillis: number,
 ): { count: number; uploads: UploadUsageEntry[] } {
-  if (!data || data.period !== period) return { count: 0, uploads: [] };
+  if (data?.period !== period) return { count: 0, uploads: [] };
 
   const stored: UploadUsageEntry[] = Array.isArray(data.uploads)
     ? data.uploads
