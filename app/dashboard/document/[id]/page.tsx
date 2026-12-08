@@ -17,7 +17,8 @@ import {
   Menu,
 } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
-import { deleteDocument, getDocument } from "@/lib/firebaseops";
+import { getDocument } from "@/lib/documentRepository";
+import { deleteDocument } from "@/lib/documentDeletionService";
 import { Document } from "@/types/upload";
 import { DocumentDetailSkeleton } from "@/components/DashboardPage/DocumentDetailSkeleton";
 import { ErrorMessage } from "@/components/DashboardPage/ErrorMessage";
