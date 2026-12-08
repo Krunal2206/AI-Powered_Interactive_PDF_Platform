@@ -1,7 +1,7 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import { getDocument } from "@/lib/firebaseops";
+import { getDocument } from "@/lib/documentRepository";
 import { useDocumentNavigation } from "@/lib/navigationUtils";
 import { useUser } from "@clerk/nextjs";
 import {

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getDocument } from "@/lib/firebaseops";
+import { getDocument } from "@/lib/documentRepository";
 
 export async function generateMetadata({
   params,
