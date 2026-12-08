@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ArrowLeft, Save, FileText, Loader2 } from "lucide-react";
 import { Document } from "@/types/upload";
-import { getDocument, updateDocument } from "@/lib/firebaseops";
+import { getDocument, updateDocument } from "@/lib/documentRepository";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { LoadingSpinner } from "@/components/DashboardPage/LoadingSpinner";

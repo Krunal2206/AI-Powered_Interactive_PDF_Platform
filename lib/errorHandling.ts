@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { auth } from "@clerk/nextjs/server";
-import { getDocument } from "@/lib/firebaseops";
+import { getDocument } from "@/lib/documentRepository";
 import { Document } from "@/types/upload";
 import { getErrorMessage, toError } from "./errorUtils";
 
