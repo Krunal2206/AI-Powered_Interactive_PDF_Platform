@@ -94,7 +94,7 @@ export function useChat(documentId: string, userId: string): UseChatReturn {
       }
     };
 
-    loadHistory();
+    void loadHistory();
     return () => {
       mounted = false;
     };
