@@ -2,8 +2,8 @@ import cloudinary from "@/cloudinary";
 import {
   getDocument,
   deleteDocumentRecord,
-  deleteChatData,
 } from "./documentRepository";
+import { deleteChatData } from "./firebaseChatOps";
 import { deleteDocumentChunks } from "./firebaseChunkOps";
 
 /**
