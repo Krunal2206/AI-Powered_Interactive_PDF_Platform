@@ -11,7 +11,7 @@
   "dependencies": {
     "@clerk/nextjs": "^6.23.0",
     "@clerk/themes": "^2.2.52",
-    "@google/generative-ai": "^0.24.1",
+    "@google/genai": "^3.8.0",
     "@langchain/core": "^0.3.75",
     "@langchain/google-genai": "^0.2.16",
     "@langchain/pinecone": "^0.2.0",
