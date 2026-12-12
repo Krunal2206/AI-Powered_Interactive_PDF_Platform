@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { ChatService } from "@/lib/chatService";
+import { addChatMessage, getChatHistory } from "@/lib/firebaseChatOps";
 import { isDocumentProcessed } from "@/lib/firebaseChunkOps";
 import { chatLimiter, applyRateLimit } from "@/lib/rateLimit";
 import { authorizeDocumentAccess, handleApiError } from "@/lib/errorHandling";
@@ -65,18 +66,31 @@ export async function POST(request: NextRequest, { params }: DocumentIdParam) {
       `[PERF] Document processing check completed after: ${performance.now() - requestStart} ms`,
     );
 
-    // Create chat service
-    const chatService = new ChatService(documentId, userId);
+    // Create pure AI chat service
+    const chatService = new ChatService(documentId);
+    const trimmedMessage = message.trim();
 
     const encoder = new TextEncoder();
 
     const stream = new ReadableStream({
       async start(controller) {
         try {
-          await chatService.chat(message.trim(), (token) => {
-            const chunk = encoder.encode(token);
-            controller.enqueue(chunk);
-          });
+          await addChatMessage(userId, documentId, trimmedMessage, "user");
+
+          const fullHistory = await getChatHistory(documentId, userId);
+          const history = fullHistory.slice(-20);
+
+          const response = await chatService.generateReply(
+            trimmedMessage,
+            history,
+            (token) => {
+              const chunk = encoder.encode(token);
+              controller.enqueue(chunk);
+            },
+            request.signal,
+          );
+
+          await addChatMessage(userId, documentId, response, "assistant");
         } catch (error) {
           console.error("Stream error:", error);
           controller.error(error);
