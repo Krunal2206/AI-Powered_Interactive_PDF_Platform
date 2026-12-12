@@ -2,9 +2,9 @@ import { NextResponse } from "next/server";
 import { auth } from "@clerk/nextjs/server";
 import { getDocument } from "@/lib/documentRepository";
 import { Document } from "@/types/upload";
-import { getErrorMessage, toError } from "./errorUtils";
 
-export { getErrorMessage, toError };
+export { getErrorMessage } from "./errorUtils";
+export { toError } from "./errorUtils";
 
 // ─── Error Classes (Open/Closed Principle) ───────────────────────────────────
 
